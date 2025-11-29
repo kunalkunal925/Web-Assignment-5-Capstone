@@ -1,0 +1,921 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Elite Learn - Capstone Project</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --accent-color: #28a745;
+    --light-bg: #f8f9fa;
+    --dark-text: #212529;
+    --card-bg: #ffffff;
+    --border-color: #e9ecef;
+    --shadow-light: 0 4px 12px rgba(0, 0, 0, 0.08);
+    --shadow-hover: 0 8px 20px rgba(0, 0, 0, 0.15);
+    --font-family: 'Poppins', sans-serif;
+    --spacing-md: 20px;
+    --spacing-lg: 40px;
+}
+
+@keyframes pulse-shadow {
+    0% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(0, 123, 255, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(0, 123, 255, 0);
+    }
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-family);
+    line-height: 1.6;
+    color: var(--dark-text);
+    background-color: var(--light-bg);
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary-color);
+    transition: color 0.3s ease, background-color 0.3s ease;
+}
+
+a:hover {
+    color: var(--accent-color);
+}
+
+ul {
+    list-style: none;
+}
+
+h1, h2, h3 {
+    margin-bottom: var(--spacing-md);
+    font-weight: 700;
+}
+
+h2 {
+    font-size: 2.5rem;
+    text-align: center;
+    margin-bottom: var(--spacing-lg);
+    color: var(--primary-color);
+}
+
+.skip-link {
+    position: absolute;
+    left: -9999px;
+    top: auto;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    z-index: 999;
+    background-color: var(--primary-color);
+    color: white;
+    padding: 10px;
+}
+
+.skip-link:focus {
+    position: static;
+    width: auto;
+    height: auto;
+}
+
+header {
+    background-color: var(--card-bg);
+    box-shadow: var(--shadow-light);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+header .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: var(--spacing-md) 20px;
+}
+
+.logo {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    display: flex;
+    align-items: center;
+}
+
+.logo svg {
+    margin-right: 5px;
+    color: var(--accent-color);
+}
+
+.nav-links {
+    display: flex;
+    gap: var(--spacing-md);
+    align-items: center;
+}
+
+.nav-links a {
+    color: var(--dark-text);
+    font-weight: 600;
+    padding: 5px 0;
+    position: relative;
+}
+
+.nav-links a:after {
+    content: '';
+    position: absolute;
+    width: 0;
+    height: 3px;
+    bottom: 0;
+    left: 0;
+    background-color: var(--accent-color);
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover:after {
+    width: 100%;
+}
+
+.cta-button {
+    display: inline-block;
+    padding: 10px 25px;
+    border-radius: 50px;
+    font-weight: 600;
+    text-align: center;
+    transition: all 0.3s ease;
+    border: 2px solid transparent;
+}
+
+.primary-cta {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    border-color: var(--primary-color);
+}
+
+.primary-cta:hover {
+    background-color: var(--card-bg);
+    color: var(--primary-color);
+    box-shadow: var(--shadow-light);
+    transform: translateY(-2px);
+}
+
+.secondary-btn {
+    background-color: transparent;
+    color: var(--primary-color);
+    border: 2px solid var(--primary-color);
+    padding: 8px 20px;
+    border-radius: 5px;
+}
+
+.secondary-btn:hover {
+    background-color: var(--primary-color);
+    color: var(--card-bg);
+    transform: scale(1.05);
+}
+
+.cta-nav {
+    background-color: var(--accent-color);
+    color: var(--card-bg) !important;
+    border-radius: 5px;
+    padding: 8px 15px;
+}
+
+.cta-nav:hover {
+    background-color: #218838;
+}
+
+.cta-nav:after {
+    display: none;
+}
+
+section {
+    padding: var(--spacing-lg) 0;
+}
+
+.core-content {
+    padding: var(--spacing-lg) 0;
+}
+
+.hero-banner {
+    background-color: var(--card-bg);
+    padding: 80px 0;
+    overflow: hidden;
+    animation: pulse-shadow 4s infinite;
+}
+
+.hero-banner .container {
+    display: flex;
+    align-items: center;
+    gap: var(--spacing-lg);
+}
+
+.hero-content {
+    flex: 1;
+}
+
+.hero-content h1 {
+    font-size: 3rem;
+    line-height: 1.2;
+    margin-bottom: 15px;
+    color: var(--dark-text);
+}
+
+.hero-content .tagline {
+    font-size: 1.25rem;
+    color: var(--secondary-color);
+    margin-bottom: var(--spacing-md);
+}
+
+.hero-image {
+    flex: 1;
+    text-align: center;
+}
+
+.hero-image img {
+    max-width: 100%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: var(--shadow-light);
+}
+
+.courses-grid-section {
+    background-color: var(--light-bg);
+    padding: var(--spacing-lg) 0 60px 0;
+}
+
+.course-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: var(--spacing-md);
+}
+
+.course-card {
+    background-color: var(--card-bg);
+    padding: var(--spacing-md);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid var(--primary-color);
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.course-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+    border-left-color: var(--accent-color);
+}
+
+.course-card h3 {
+    color: var(--primary-color);
+    font-size: 1.5rem;
+}
+
+.course-card p {
+    flex-grow: 1;
+    margin-bottom: 15px;
+    color: var(--secondary-color);
+}
+
+.course-meta {
+    padding: 0;
+    margin-bottom: 15px;
+}
+
+.course-meta li {
+    display: flex;
+    align-items: center;
+    margin-bottom: 5px;
+    font-size: 0.9rem;
+}
+
+.course-meta .icon {
+    margin-right: 8px;
+    font-size: 1.2em;
+}
+
+.testimonials-section {
+    background-color: var(--card-bg);
+    padding: var(--spacing-lg) 0;
+}
+
+.testimonial-cards-wrapper {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.testimonial-card {
+    flex: 1 1 300px;
+    padding: var(--spacing-md);
+    background-color: var(--light-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    transition: transform 0.3s ease, background-color 0.3s ease;
+    position: relative;
+    border-top: 4px solid var(--primary-color);
+    min-height: 180px;
+}
+
+.testimonial-card:hover {
+    transform: scale(1.02);
+    background-color: #e9f5ff;
+}
+
+.quote {
+    font-style: italic;
+    margin-bottom: 15px;
+    color: var(--dark-text);
+}
+
+.student-info {
+    border-top: 1px solid var(--border-color);
+    padding-top: 10px;
+}
+
+.student-name {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.student-title {
+    font-size: 0.85rem;
+    color: var(--secondary-color);
+}
+
+.pricing-section {
+    background-color: var(--light-bg);
+    padding: 60px 0;
+}
+
+.pricing-cards-wrapper {
+    display: flex;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.pricing-card {
+    flex: 1 1 300px;
+    background-color: var(--card-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+    padding: var(--spacing-lg) var(--spacing-md);
+    text-align: center;
+    transition: transform 0.3s ease, border-color 0.3s ease;
+    border: 2px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+}
+
+.pricing-card.featured {
+    border-color: var(--primary-color);
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(0, 123, 255, 0.2);
+}
+
+.pricing-card:hover:not(.featured) {
+    transform: translateY(-5px);
+    border-color: var(--accent-color);
+}
+
+.pricing-card h3 {
+    font-size: 1.8rem;
+    color: var(--primary-color);
+    margin-bottom: 10px;
+}
+
+.price {
+    font-size: 3rem;
+    font-weight: 700;
+    color: var(--dark-text);
+    margin-bottom: var(--spacing-md);
+}
+
+.price span {
+    font-size: 1rem;
+    font-weight: 400;
+    color: var(--secondary-color);
+}
+
+.features-list {
+    text-align: left;
+    margin-bottom: var(--spacing-md);
+    padding-bottom: var(--spacing-md);
+    border-bottom: 1px solid var(--border-color);
+    flex-grow: 1;
+}
+
+.features-list li {
+    padding: 8px 0;
+    position: relative;
+    padding-left: 25px;
+    color: var(--dark-text);
+}
+
+.features-list li:before {
+    content: '✅';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+}
+
+.features-list li.disabled {
+    color: var(--secondary-color);
+    opacity: 0.6;
+}
+
+.features-list li.disabled:before {
+    content: '❌';
+    color: var(--secondary-color);
+}
+
+.pricing-card .cta-button {
+    margin-top: auto;
+}
+
+.contact-form-section {
+    background-color: var(--card-bg);
+    padding: 60px 0;
+}
+
+.contact-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: var(--spacing-lg);
+    background-color: var(--light-bg);
+    border-radius: 8px;
+    box-shadow: var(--shadow-light);
+}
+
+.form-group {
+    margin-bottom: var(--spacing-md);
+}
+
+.form-group label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--dark-text);
+}
+
+.form-group input[type="text"],
+.form-group input[type="email"],
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+    font-family: var(--font-family);
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--primary-color);
+    box-shadow: 0 0 0 3px rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.form-group textarea {
+    resize: vertical;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+footer {
+    background-color: var(--dark-text);
+    color: var(--light-bg);
+    padding-top: var(--spacing-lg);
+}
+
+footer .container {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--spacing-md);
+    flex-wrap: wrap;
+    padding-bottom: var(--spacing-lg);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.footer-col {
+    flex: 1 1 200px;
+}
+
+.footer-col h4 {
+    font-size: 1.1rem;
+    color: var(--primary-color);
+    margin-bottom: 15px;
+}
+
+.footer-col .logo {
+    color: var(--accent-color);
+}
+
+.footer-col p {
+    font-size: 0.9rem;
+    line-height: 1.5;
+}
+
+.footer-col a {
+    color: var(--light-bg);
+    font-size: 0.9rem;
+    padding: 5px 0;
+    display: block;
+}
+
+.footer-col a:hover {
+    color: var(--primary-color);
+    padding-left: 5px;
+}
+
+.social-icons {
+    display: flex;
+    gap: 15px;
+}
+
+.social-icons a {
+    color: var(--light-bg);
+    transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a:hover {
+    color: var(--primary-color);
+    transform: scale(1.2);
+}
+
+.copyright {
+    padding: var(--spacing-md) 0;
+    text-align: center;
+    background-color: #1a1e22;
+    font-size: 0.85rem;
+    color: #999;
+}
+
+
+@media (max-width: 1024px) {
+    .hero-banner .container {
+        flex-direction: column;
+        text-align: center;
+    }
+    .hero-content h1 {
+        font-size: 2.5rem;
+    }
+    .hero-content .tagline {
+        font-size: 1.1rem;
+    }
+    .hero-image {
+        margin-top: var(--spacing-md);
+    }
+    .pricing-cards-wrapper,
+    .testimonial-cards-wrapper,
+    .footer-col {
+        flex: 1 1 100%;
+    }
+}
+
+
+@media (max-width: 768px) {
+    h2 {
+        font-size: 2rem;
+    }
+    header .container {
+        flex-direction: column;
+        gap: 10px;
+    }
+    .nav-links {
+        gap: 10px;
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+    .nav-links li:last-child {
+        margin-top: 5px;
+    }
+    .course-grid {
+        grid-template-columns: 1fr;
+    }
+    .testimonial-card,
+    .pricing-card {
+        flex: 1 1 100%;
+    }
+    .footer-col {
+        text-align: center;
+    }
+    .footer-col.social-col {
+        order: -1;
+    }
+    .social-icons {
+        justify-content: center;
+        margin-bottom: var(--spacing-md);
+    }
+}
+    </style>
+</head>
+<body>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    <header>
+        <nav class="container">
+            <div class="logo">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M12 2L1 21H23L12 2ZM12 6L19.5 19H4.5L12 6Z" fill="currentColor"/>
+                </svg>
+                EliteLearn
+            </div>
+            <ul class="nav-links">
+                <li><a href="#courses">Courses</a></li>
+                <li><a href="#features">Features</a></li>
+                <li><a href="#testimonials">Reviews</a></li>
+                <li><a href="#pricing">Pricing</a></li>
+                <li><a href="#contact" class="cta-nav">Enroll Now</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main id="main-content">
+        <section class="hero-banner">
+            <div class="container">
+                <div class="hero-content">
+                    <h1>Unlock Your Potential with Expert-Led Courses</h1>
+                    <p class="tagline">Master new skills with our flexible, project-based learning paths and transform your career today.</p>
+                    <a href="#courses" class="cta-button primary-cta">Explore Courses</a>
+                </div>
+                <div class="hero-image">
+                    <img src="https://img.freepik.com/premium-vector/online-learning-concept-vector-illustration_235222-1269.jpg?w=2000" alt="A person using a laptop for online learning with educational icons around.">
+                </div>
+            </div>
+        </section>
+
+        <section id="courses" class="core-content courses-grid-section">
+            <div class="container">
+                <h2>Featured Courses</h2>
+                <div class="course-grid">
+                    <article class="course-card">
+                        <h3>Web Development Bootcamp</h3>
+                        <p>Build stunning, responsive websites using HTML, CSS, and JavaScript. Go from zero to job-ready developer.</p>
+                        <ul class="course-meta">
+                            <li><span class="icon">⭐</span> 4.8 Rating</li>
+                            <li><span class="icon">⏳</span> 80 Hours</li>
+                            <li><span class="icon">🎓</span> Certificate</li>
+                        </ul>
+                        <a href="#" class="btn secondary-btn">View Details</a>
+                    </article>
+                    <article class="course-card">
+                        <h3>Data Science Masterclass</h3>
+                        <p>Learn Python, statistics, and machine learning to analyze data and make powerful predictions.</p>
+                         <ul class="course-meta">
+                            <li><span class="icon">⭐</span> 4.7 Rating</li>
+                            <li><span class="icon">⏳</span> 120 Hours</li>
+                            <li><span class="icon">🎓</span> Certificate</li>
+                        </ul>
+                        <a href="#" class="btn secondary-btn">View Details</a>
+                    </article>
+                    <article class="course-card">
+                        <h3>UI/UX Design Essentials</h3>
+                        <p>Design beautiful and intuitive user interfaces. Master tools like Figma and understand user research.</p>
+                         <ul class="course-meta">
+                            <li><span class="icon">⭐</span> 4.9 Rating</li>
+                            <li><span class="icon">⏳</span> 60 Hours</li>
+                            <li><span class="icon">🎓</span> Certificate</li>
+                        </ul>
+                        <a href="#" class="btn secondary-btn">View Details</a>
+                    </article>
+                    <article class="course-card">
+                        <h3>Mobile App Development (React Native)</h3>
+                        <p>Build cross-platform mobile applications for iOS and Android with a single codebase.</p>
+                         <ul class="course-meta">
+                            <li><span class="icon">⭐</span> 4.6 Rating</li>
+                            <li><span class="icon">⏳</span> 95 Hours</li>
+                            <li><span class="icon">🎓</span> Certificate</li>
+                        </ul>
+                        <a href="#" class="btn secondary-btn">View Details</a>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="testimonials" class="core-content testimonials-section">
+            <div class="container">
+                <h2>What Our Students Say</h2>
+                <div class="testimonial-cards-wrapper">
+                    <article class="testimonial-card">
+                        <div class="quote">"The best decision I made for my career. The projects were challenging and the instructors were fantastic."</div>
+                        <div class="student-info">
+                            <span class="student-name">Priya Sharma</span>
+                            <span class="student-title">Software Engineer at TechCorp</span>
+                        </div>
+                    </article>
+                    <article class="testimonial-card">
+                        <div class="quote">"I was able to switch my career path in 6 months thanks to the structured curriculum and support system."</div>
+                        <div class="student-info">
+                            <span class="student-name">Rajesh Kumar</span>
+                            <span class="student-title">Data Analyst</span>
+                        </div>
+                    </article>
+                    <article class="testimonial-card">
+                        <div class="quote">"The quality of the UI/UX course was top-notch. Highly recommend to anyone serious about design."</div>
+                        <div class="student-info">
+                            <span class="student-name">Anjali Singh</span>
+                            <span class="student-title">Freelance Web Designer</span>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section id="pricing" class="core-content pricing-section">
+            <div class="container">
+                <h2>Choose Your Plan</h2>
+                <div class="pricing-cards-wrapper">
+                    <div class="pricing-card">
+                        <h3>Starter</h3>
+                        <p class="price">₹1,599 <span>/month</span></p>
+                        <ul class="features-list">
+                            <li>Access to 5 Core Courses</li>
+                            <li>Basic Community Support</li>
+                            <li>Monthly Live Webinars</li>
+                            <li class="disabled">Personalized Mentorship</li>
+                            <li class="disabled">Project Portfolio Review</li>
+                        </ul>
+                        <a href="#" class="cta-button">Start Free Trial</a>
+                    </div>
+                    <div class="pricing-card featured">
+                        <h3>Pro</h3>
+                        <p class="price">₹3,999 <span>/month</span></p>
+                        <ul class="features-list">
+                            <li>Unlimited Course Access</li>
+                            <li>Priority 24/7 Support</li>
+                            <li>Weekly Live Workshops</li>
+                            <li>Personalized Mentorship</li>
+                            <li>Project Portfolio Review</li>
+                        </ul>
+                        <a href="#" class="cta-button primary-cta">Get Started</a>
+                    </div>
+                    <div class="pricing-card">
+                        <h3>Business</h3>
+                        <p class="price">₹7,999 <span>/month</span></p>
+                        <ul class="features-list">
+                            <li>All Pro Features</li>
+                            <li>Team Management Tools</li>
+                            <li>Dedicated Account Manager</li>
+                            <li>Custom Training Paths</li>
+                            <li>Annual On-site Training</li>
+                        </ul>
+                        <a href="#" class="cta-button">Contact Sales</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="core-content contact-form-section">
+            <div class="container">
+                <h2>Ready to Start Learning?</h2>
+                <form action="#" method="POST" class="contact-form">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="interest">Interested Course</label>
+                        <select id="interest" name="interest" required>
+                            <option value="" disabled selected>Select a course of interest</option>
+                            <option value="web-dev">Web Development</option>
+                            <option value="data-science">Data Science</option>
+                            <option value="ui-ux">UI/UX Design</option>
+                            <option value="mobile-app">Mobile App Development</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Your Message (Optional)</label>
+                        <textarea id="message" name="message" rows="4" placeholder="How can we help you?"></textarea>
+                    </div>
+                    <button type="submit" class="cta-button primary-cta submit-btn">Submit Inquiry</button>
+                </form>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <div class="footer-col about-col">
+                <div class="logo">EliteLearn</div>
+                <p>Empowering the next generation of digital professionals through high-quality online education.</p>
+            </div>
+            <div class="footer-col links-col">
+                <h4>Quick Links</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Careers</a></li>
+                    <li><a href="#">FAQ</a></li>
+                    <li><a href="#">Terms & Privacy</a></li>
+                </ul>
+            </div>
+            <div class="footer-col social-col">
+                <h4>Connect</h4>
+                <div class="social-icons">
+                    <a href="#" aria-label="Facebook">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M12 2.04c-5.49 0-9.96 4.47-9.96 9.96s4.47 9.96 9.96 9.96c4.95 0 9.07-3.56 9.77-8.2h-2.12c-.62 3.51-3.64 6.1-7.65 6.1-4.43 0-8.04-3.61-8.04-8.04s3.61-8.04 8.04-8.04c2.25 0 4.3.93 5.75 2.4l1.69-1.69c-1.92-1.92-4.52-3.05-7.44-3.05zm8.12 6.01h-5.27v-5.27h5.27v5.27z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="Twitter">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M24 4.557c-.883.392-1.832.656-2.828.775 1.017-.609 1.795-1.574 2.164-2.722-.951.564-2.005.974-3.127 1.195-.897-.957-2.178-1.555-3.594-1.555-3.373 0-6.089 2.715-6.089 6.089 0 .47.053.927.147 1.362-5.06-.255-9.53-2.68-12.53-6.388-.52.893-.82 1.93-.82 3.03 0 2.105 1.07 3.96 2.69 5.04-1-.03-1.94-.31-2.75-.758v.077c0 2.946 2.097 5.405 4.873 5.95-.51.137-1.05.21-1.6.21-.39 0-.77-.04-1.14-.108 1.48 4.67 5.78 8.07 10.85 8.16-4.16 3.25-9.45 5.21-15.19 5.21-.99 0-1.98-.06-2.95-.17 5.37 3.44 11.75 5.47 18.59 5.47 22.31 0 34.54-18.41 34.54-34.54 0-.52-.01-.1.01-1.56.96-.69 1.79-1.56 2.45-2.55z"/>
+                        </svg>
+                    </a>
+                    <a href="#" aria-label="LinkedIn">
+                        <svg viewBox="0 0 24 24" fill="currentColor" width="24" height="24">
+                            <path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.75s.784-1.75 1.75-1.75 1.75.79 1.75 1.75-.784 1.75-1.75 1.75zm13.5 12.268h-3v-5.604c0-3.367-4-3.284-4 0v5.604h-3v-11h3v1.765c1.397-2.586 7-2.777 7 2.476v6.759z"/>
+                        </svg>
+                    </a>
+                </div>
+            </div>
+        </div>
+        <div class="copyright">
+            <div class="container">
+                &copy; 2025 EliteLearn. All rights reserved. Capstone Project.
+            </div>
+        </div>
+    </footer>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+    const contactForm = document.querySelector('.contact-form');
+    const navLinks = document.querySelectorAll('a[href^="#"]');
+
+    if (contactForm) {
+        contactForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const submitBtn = contactForm.querySelector('.submit-btn');
+            const originalText = submitBtn.textContent;
+
+            submitBtn.textContent = 'Inquiry Sent! Thank you.';
+            submitBtn.disabled = true;
+            submitBtn.style.backgroundColor = 'var(--accent-color)';
+            submitBtn.style.borderColor = 'var(--accent-color)';
+
+            setTimeout(() => {
+                contactForm.reset();
+                submitBtn.textContent = originalText;
+                submitBtn.disabled = false;
+                submitBtn.style.backgroundColor = 'var(--primary-color)';
+                submitBtn.style.borderColor = 'var(--primary-color)';
+            }, 3000);
+        });
+    }
+
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            const hash = this.getAttribute('href');
+            if (hash.length > 1 && hash !== '#') {
+                e.preventDefault();
+                const targetElement = document.querySelector(hash);
+                if (targetElement) {
+                    targetElement.scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                }
+            }
+        });
+    });
+});
+    </script>
+</body>
+</html>
